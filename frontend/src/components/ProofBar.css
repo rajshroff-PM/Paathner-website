@@ -1,0 +1,66 @@
+.proof-bar {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: #0B1120;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 10;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.proof-item {
+  text-align: center;
+  position: relative;
+}
+
+.proof-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -1rem;
+  top: 10%;
+  height: 80%;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.proof-value {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  font-family: 'Inter', monospace;
+}
+
+.proof-label {
+  color: #93C5FD;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .proof-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 3rem;
+  }
+  
+  .proof-item:nth-child(2)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .proof-item::after {
+    display: none;
+  }
+}
